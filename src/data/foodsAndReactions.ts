@@ -1,0 +1,612 @@
+import { FoodItem, FoodQuality, MealCategory, PigMood } from '../types';
+
+export const MEAL_CATEGORIES: Record<
+  MealCategory,
+  { label: string; shortLabel: string; emoji: string; timeHint: string }
+> = {
+  breakfast: {
+    label: 'Café da Manhã',
+    shortLabel: 'Café',
+    emoji: '☕',
+    timeHint: 'Aquecimento pro dia',
+  },
+  lunch: {
+    label: 'Almoço',
+    shortLabel: 'Almoço',
+    emoji: '🍽️',
+    timeHint: 'Primeiro tempo',
+  },
+  snack: {
+    label: 'Lanche da Tarde',
+    shortLabel: 'Lanche',
+    emoji: '🍌',
+    timeHint: 'Intervalo no vestiário',
+  },
+  dinner: {
+    label: 'Jantar / Pós-Jogo',
+    shortLabel: 'Jantar',
+    emoji: '🌙',
+    timeHint: 'Segundo tempo',
+  },
+};
+
+export const FOOD_DATABASE: FoodItem[] = [
+  // CAFÉ DA MANHÃ & LANCHES LEVES
+  {
+    id: 'pao-na-chapa-cafe',
+    name: 'Pão na Chapa + Café com Leite',
+    emoji: '🥖',
+    portionLabel: '1 pão francês + 1 xícara',
+    defaultCategory: 'breakfast',
+    calories: 295,
+    protein: 9,
+    carbs: 42,
+    fat: 10,
+    quality: 'drible',
+    keywords: ['pao', 'chapa', 'manteiga', 'padaria', 'media', 'cafe'],
+    porcoComment: 'Clássico da padoca na Pompeia antes do treino! Energia honesta pra abrir o placar!',
+  },
+  {
+    id: 'ovos-mexidos',
+    name: 'Ovos Mexidos Cremosos',
+    emoji: '🍳',
+    portionLabel: '2 ovos grandes',
+    defaultCategory: 'breakfast',
+    calories: 185,
+    protein: 14,
+    carbs: 2,
+    fat: 13,
+    quality: 'craque',
+    keywords: ['ovo', 'ovos', 'omelete', 'mexido', 'cozido'],
+    porcoComment: 'Dupla de zaga sólida igual Gómez e Murilo! Proteína pura, não passa fome nenhuma!',
+  },
+  {
+    id: 'tapioca-frango-queijo',
+    name: 'Tapioca com Frango e Requeijão',
+    emoji: '🌮',
+    portionLabel: '1 unidade média',
+    defaultCategory: 'breakfast',
+    calories: 310,
+    protein: 22,
+    carbs: 36,
+    fat: 8,
+    quality: 'craque',
+    keywords: ['tapioca', 'crepioca', 'goma', 'frango'],
+    porcoComment: 'Escalação titular! Carboidrato na medida e proteína de camisa 9!',
+  },
+  {
+    id: 'cuscuz-ovo',
+    name: 'Cuscuz com Ovo',
+    emoji: '🌽',
+    portionLabel: '1 porção média + 1 ovo',
+    defaultCategory: 'breakfast',
+    calories: 280,
+    protein: 12,
+    carbs: 40,
+    fat: 7,
+    quality: 'craque',
+    keywords: ['cuscuz', 'milho', 'nordestino'],
+    porcoComment: 'Combustível pra correr os 90 minutos mais acréscimos sem câimbra! Avanti!',
+  },
+  {
+    id: 'pao-de-queijo',
+    name: 'Pão de Queijo Quentinho',
+    emoji: '🧀',
+    portionLabel: '3 unidades médias',
+    defaultCategory: 'snack',
+    calories: 270,
+    protein: 6,
+    carbs: 31,
+    fat: 13,
+    quality: 'drible',
+    keywords: ['pao de queijo', 'queijo', 'mineiro'],
+    porcoComment: 'Drible curto cheio de categoria! Só cuidado pra cesta de pão de queijo não virar goleada!',
+  },
+  {
+    id: 'iogurte-frutas-aveia',
+    name: 'Iogurte Natural + Frutas e Aveia',
+    emoji: '🥣',
+    portionLabel: '1 tigela (250g)',
+    defaultCategory: 'breakfast',
+    calories: 230,
+    protein: 13,
+    carbs: 32,
+    fat: 5,
+    quality: 'craque',
+    keywords: ['iogurte', 'aveia', 'granola', 'morango', 'fruta'],
+    porcoComment: 'Padrão Academia de Futebol! Nutricionista do Verdão deu nota 10 com louvor!',
+  },
+  {
+    id: 'banana-pasta-amendoim',
+    name: 'Banana com Pasta de Amendoim',
+    emoji: '🍌',
+    portionLabel: '1 banana + 1 colher sopa',
+    defaultCategory: 'snack',
+    calories: 195,
+    protein: 5,
+    carbs: 27,
+    fat: 8,
+    quality: 'craque',
+    keywords: ['banana', 'amendoim', 'fruta', 'pre treino'],
+    porcoComment: 'Pré-jogo de respeito! Energia rápida igual contra-ataque mortal pela ponta!',
+  },
+  {
+    id: 'whey-shake',
+    name: 'Shake de Whey Protein',
+    emoji: '🥤',
+    portionLabel: '1 scoop com água/leite',
+    defaultCategory: 'snack',
+    calories: 160,
+    protein: 26,
+    carbs: 8,
+    fat: 2,
+    quality: 'craque',
+    keywords: ['whey', 'proteina', 'shake', 'suplemento'],
+    porcoComment: 'Direto da fisiologia alviverde! Músculo recuperado pro próximo jogo!',
+  },
+
+  // ALMOÇO & JANTAR BRASILEIRO
+  {
+    id: 'pf-frango',
+    name: 'PF Alviverde: Arroz, Feijão, Frango e Salada',
+    emoji: '🍛',
+    portionLabel: '1 prato equilibrado (400g)',
+    defaultCategory: 'lunch',
+    calories: 520,
+    protein: 42,
+    carbs: 58,
+    fat: 11,
+    quality: 'craque',
+    keywords: ['pf', 'prato feito', 'arroz', 'feijao', 'frango', 'grelhado', 'almoco'],
+    porcoComment: 'O 4-3-3 que nunca falha! Arroz, feijão, frango e verdinho no prato: futebol arte!',
+  },
+  {
+    id: 'pf-bife-acebolado',
+    name: 'Arroz, Feijão e Bife Acebolado',
+    emoji: '🥩',
+    portionLabel: '1 prato médio (420g)',
+    defaultCategory: 'lunch',
+    calories: 640,
+    protein: 40,
+    carbs: 58,
+    fat: 26,
+    quality: 'drible',
+    keywords: ['bife', 'carne', 'contra file', 'alcatra', 'acebolado', 'arroz'],
+    porcoComment: 'Bife de respeito! Sustância forte pra ganhar dividida no meio-campo!',
+  },
+  {
+    id: 'frango-batata-doce',
+    name: 'Frango Grelhado + Batata Doce + Brócolis',
+    emoji: '🥦',
+    portionLabel: '1 prato fit (380g)',
+    defaultCategory: 'lunch',
+    calories: 430,
+    protein: 44,
+    carbs: 46,
+    fat: 7,
+    quality: 'craque',
+    keywords: ['batata doce', 'brocolis', 'marmita', 'fit', 'dieta', 'peito de frango'],
+    porcoComment: 'TEM VERDE NO PRATO! Abel Ferreira acabou de aplaudir de pé na área técnica! 💚🐷',
+  },
+  {
+    id: 'macarrao-bolonhesa',
+    name: 'Macarrão à Bolonhesa da Nonna',
+    emoji: '🍝',
+    portionLabel: '1 prato fundo (350g)',
+    defaultCategory: 'lunch',
+    calories: 590,
+    protein: 28,
+    carbs: 74,
+    fat: 19,
+    quality: 'drible',
+    keywords: ['macarrao', 'massa', 'espaguete', 'lasanha', 'italiano', 'bolonhesa', 'nhoque'],
+    porcoComment: 'Tradição Palestra Itália na veia! Mamma mia, que belíssimo gol de placa, só controla o repeteco!',
+  },
+  {
+    id: 'strogonoff-frango',
+    name: 'Strogonoff de Frango + Arroz e Batata Palha',
+    emoji: '🍲',
+    portionLabel: '1 prato médio (380g)',
+    defaultCategory: 'lunch',
+    calories: 630,
+    protein: 32,
+    carbs: 62,
+    fat: 28,
+    quality: 'drible',
+    keywords: ['strogonoff', 'estrogonofe', 'batata palha', 'creme de leite'],
+    porcoComment: 'Clássico que a torcida inteira ama! Só pega leve na montanha de batata palha, craque!',
+  },
+  {
+    id: 'feijoada-completa',
+    name: 'Feijoada Completa de Quarta/Sábado',
+    emoji: '🫘',
+    portionLabel: '1 prato caprichado (500g)',
+    defaultCategory: 'lunch',
+    calories: 890,
+    protein: 42,
+    carbs: 76,
+    fat: 46,
+    quality: 'var',
+    keywords: ['feijoada', 'torresmo', 'farofa', 'couve', 'porco'],
+    porcoComment: 'EI, DEVagar COM OS PRIMOS NO PRATO! 😂 Pesadão igual jogo na altitude, vai precisar de cochilo tático!',
+  },
+  {
+    id: 'salmao-legumes',
+    name: 'Peixe / Tilápia / Salmão com Legumes',
+    emoji: '🐟',
+    portionLabel: '1 filé grande + legumes (350g)',
+    defaultCategory: 'dinner',
+    calories: 410,
+    protein: 38,
+    carbs: 18,
+    fat: 20,
+    quality: 'craque',
+    keywords: ['peixe', 'tilapia', 'salmao', 'atum', 'grelhado', 'legumes'],
+    porcoComment: 'Jantar fino de concentração cinco estrelas! Leveza pura pra dormir líder!',
+  },
+  {
+    id: 'salada-caesar-frango',
+    name: 'Salada Alviverde Completa com Frango',
+    emoji: '🥗',
+    portionLabel: '1 bowl grande',
+    defaultCategory: 'dinner',
+    calories: 340,
+    protein: 32,
+    carbs: 16,
+    fat: 16,
+    quality: 'craque',
+    keywords: ['salada', 'alface', 'rucula', 'folhas', 'verde', 'bowl'],
+    porcoComment: 'Quanto mais VERDE melhor! Aqui é Palmeiras até no prato, meu garoto! 🌿💚',
+  },
+  {
+    id: 'sanduiche-natural',
+    name: 'Sanduíche Integral de Frango/Atum',
+    emoji: '🥪',
+    portionLabel: '1 sanduíche completo',
+    defaultCategory: 'dinner',
+    calories: 330,
+    protein: 24,
+    carbs: 34,
+    fat: 10,
+    quality: 'craque',
+    keywords: ['sanduiche', 'lanche natural', 'integral', 'wrap', 'atum'],
+    porcoComment: 'Substituição rápida e inteligente no segundo tempo! Mandou muito bem!',
+  },
+  {
+    id: 'sopa-legumes-carne',
+    name: 'Sopa / Caldo de Legumes com Frango',
+    emoji: '🍜',
+    portionLabel: '1 cumbuca média (350ml)',
+    defaultCategory: 'dinner',
+    calories: 260,
+    protein: 20,
+    carbs: 28,
+    fat: 7,
+    quality: 'craque',
+    keywords: ['sopa', 'caldo', 'canja', 'mandioquinha'],
+    porcoComment: 'Treino regenerativo quentinho! Recupera o corpo sem pesar nada na balança!',
+  },
+
+  // DIA DE JOGO, LANCHES PESADOS & DOCES (CHAMANDO O VAR!)
+  {
+    id: 'pizza-calabresa-mussarela',
+    name: 'Pizza da Palestra (2 Fatias)',
+    emoji: '🍕',
+    portionLabel: '2 fatias grandes',
+    defaultCategory: 'dinner',
+    calories: 620,
+    protein: 24,
+    carbs: 68,
+    fat: 28,
+    quality: 'var',
+    keywords: ['pizza', 'fatia', 'calabresa', 'mussarela', 'portuguesa', 'frango catupiry'],
+    porcoComment: 'Pizza na Caraíbas pós-jogo é sagrada! Mas para na segunda fatia que o bandeirinha já levantou!',
+  },
+  {
+    id: 'hamburguer-artesanal',
+    name: 'Hambúrguer Artesanal com Queijo',
+    emoji: '🍔',
+    portionLabel: '1 burger médio',
+    defaultCategory: 'dinner',
+    calories: 680,
+    protein: 34,
+    carbs: 48,
+    fat: 38,
+    quality: 'var',
+    keywords: ['hamburguer', 'burger', 'lanche', 'x-salada', 'x-bacon', 'mcdonalds'],
+    porcoComment: 'Chama o VAR! Entrada dura nas calorias, mas se couber na meta do dia o juiz manda seguir!',
+  },
+  {
+    id: 'batata-frita',
+    name: 'Porção de Batata Frita',
+    emoji: '🍟',
+    portionLabel: '1 porção individual (120g)',
+    defaultCategory: 'snack',
+    calories: 365,
+    protein: 4,
+    carbs: 44,
+    fat: 19,
+    quality: 'var',
+    keywords: ['batata frita', 'fritas', 'porcao'],
+    porcoComment: 'Amarelo por cera! Crocante demais, mas some da meta rapidinho!',
+  },
+  {
+    id: 'coxinha-frango',
+    name: 'Coxinha com Catupiry',
+    emoji: '🍗',
+    portionLabel: '1 unidade grande',
+    defaultCategory: 'snack',
+    calories: 380,
+    protein: 11,
+    carbs: 39,
+    fat: 20,
+    quality: 'var',
+    keywords: ['coxinha', 'salgado', 'pastel', 'kibe', 'esfiha'],
+    porcoComment: 'Patrimônio brasileiro, impossível negar! Só não pede a segunda senão o preparador físico pega no pé!',
+  },
+  {
+    id: 'churrasco-dia-de-jogo',
+    name: 'Churrasco Dia de Jogo (Picanha + Pão de Alho)',
+    emoji: '🔥',
+    portionLabel: 'Porção caprichada (350g)',
+    defaultCategory: 'lunch',
+    calories: 790,
+    protein: 52,
+    carbs: 28,
+    fat: 52,
+    quality: 'var',
+    keywords: ['churrasco', 'picanha', 'espetinho', 'pao de alho', 'linguica'],
+    porcoComment: 'HOJE TEM PALMEIRAS! Churrasco pré-jogo tá liberado mediante vitória de 3x0 e corrida amanhã!',
+  },
+  {
+    id: 'acai-completo',
+    name: 'Açaí na Tigela com Banana e Granola',
+    emoji: '🍧',
+    portionLabel: '1 tigela (300ml)',
+    defaultCategory: 'snack',
+    calories: 440,
+    protein: 6,
+    carbs: 78,
+    fat: 11,
+    quality: 'drible',
+    keywords: ['acai', 'tigela', 'leite ninho'],
+    porcoComment: 'Energia pra 2 tempos e pênaltis! Sem três camadas de leite condensado fica lindo!',
+  },
+  {
+    id: 'brigadeiro-doce',
+    name: 'Brigadeiro / Chocolate Pós-Almoço',
+    emoji: '🍫',
+    portionLabel: '2 unidades / 30g',
+    defaultCategory: 'snack',
+    calories: 175,
+    protein: 2,
+    carbs: 24,
+    fat: 8,
+    quality: 'drible',
+    keywords: ['brigadeiro', 'chocolate', 'doce', 'sobremesa', 'bolo', 'pudim'],
+    porcoComment: 'Um docinho pra adoçar a liderança! Controladinho assim nem chama o VAR!',
+  },
+  {
+    id: 'cerveja-gelada',
+    name: 'Cerveja Gelada no Bar da Turma',
+    emoji: '🍺',
+    portionLabel: '2 latas / long necks',
+    defaultCategory: 'dinner',
+    calories: 290,
+    protein: 2,
+    carbs: 24,
+    fat: 0,
+    quality: 'var',
+    keywords: ['cerveja', 'chopp', 'breja', 'bar', 'alcool'],
+    porcoComment: 'Comemorando vitória do Verdão pode! Mas intercala um copão de água junto, combinado?',
+  },
+  {
+    id: 'refrigerante-zero',
+    name: 'Refrigerante Zero / Água com Gás e Limão',
+    emoji: '🍋',
+    portionLabel: '1 lata (350ml)',
+    defaultCategory: 'lunch',
+    calories: 0,
+    protein: 0,
+    carbs: 0,
+    fat: 0,
+    quality: 'craque',
+    keywords: ['coca zero', 'refri zero', 'agua com gas', 'limonada'],
+    porcoComment: 'Drible de corpo nas calorias líquidas! Zero gol sofrido na defesa!',
+  },
+];
+
+// Estima automaticamente uma refeição digitada livremente caso o usuário crie algo personalizado!
+export function estimateCustomFood(
+  rawText: string,
+  category: MealCategory
+): Omit<FoodItem, 'id' | 'keywords'> {
+  const text = rawText.toLowerCase().trim();
+
+  // Tenta achar correspondência parcial no banco primeiro
+  for (const item of FOOD_DATABASE) {
+    if (item.keywords.some((kw) => text.includes(kw))) {
+      return {
+        name: rawText.trim(),
+        emoji: item.emoji,
+        portionLabel: '1 porção estimada',
+        defaultCategory: category,
+        calories: item.calories,
+        protein: item.protein,
+        carbs: item.carbs,
+        fat: item.fat,
+        quality: item.quality,
+        porcoComment: item.porcoComment,
+      };
+    }
+  }
+
+  // Regras heurísticas divertidas por tipo de palavra
+  if (/(frit|bacon|pastel|torresmo|rodizio|sorvete|nutella|milkshake)/.test(text)) {
+    return {
+      name: rawText.trim(),
+      emoji: '🍟',
+      portionLabel: '1 porção caprichada',
+      defaultCategory: category,
+      calories: 540,
+      protein: 14,
+      carbs: 52,
+      fat: 30,
+      quality: 'var',
+      porcoComment: 'Opa, o VAR chamou no monitor! Prato artilheiro de calorias, mas segue o baile com consciência!',
+    };
+  }
+
+  if (/(salada|legume|fruta|maca|pera|melancia|mamao|cha|verde|grelhad|fit)/.test(text)) {
+    return {
+      name: rawText.trim(),
+      emoji: '🥗',
+      portionLabel: '1 porção leve',
+      defaultCategory: category,
+      calories: 210,
+      protein: 16,
+      carbs: 22,
+      fat: 6,
+      quality: 'craque',
+      porcoComment: 'Jogada limpa de manual! Nutrição digna de camisa 10 da Academia!',
+    };
+  }
+
+  // Padrão equilibrado conforme o horário
+  const defaultsByCategory: Record<
+    MealCategory,
+    { cal: number; p: number; c: number; f: number; emoji: string }
+  > = {
+    breakfast: { cal: 290, p: 12, c: 38, f: 9, emoji: '☕' },
+    lunch: { cal: 540, p: 32, c: 58, f: 18, emoji: '🍽️' },
+    snack: { cal: 220, p: 8, c: 28, f: 8, emoji: '🥪' },
+    dinner: { cal: 460, p: 28, c: 45, f: 16, emoji: '🌙' },
+  };
+  const base = defaultsByCategory[category];
+
+  return {
+    name: rawText.trim(),
+    emoji: base.emoji,
+    portionLabel: '1 porção média',
+    defaultCategory: category,
+    calories: base.cal,
+    protein: base.p,
+    carbs: base.c,
+    fat: base.f,
+    quality: 'drible',
+    porcoComment: 'Anotado na súmula do jogo, Palestrino! Constância é o que ganha campeonato de pontos corridos!',
+  };
+}
+
+export function computePigMood(consumed: number, goal: number): PigMood {
+  if (goal <= 0) return 'aquecendo';
+  const ratio = consumed / goal;
+  if (ratio < 0.2) return 'faminto';
+  if (ratio < 0.55) return 'aquecendo';
+  if (ratio < 0.85) return 'craque';
+  if (ratio <= 1.06) return 'campeao';
+  if (ratio <= 1.25) return 'prorrogacao';
+  return 'estufado';
+}
+
+export const MOOD_META: Record<
+  PigMood,
+  {
+    badge: string;
+    badgeColor: string;
+    bgGradient: string;
+    quotes: string[];
+    pokeQuotes: string[];
+  }
+> = {
+  faminto: {
+    badge: 'Barriga Roncando no Vestiário',
+    badgeColor: '#D97706',
+    bgGradient: 'linear-gradient(180deg, #E7F7EE 0%, #FFF8E7 100%)',
+    quotes: [
+      'Ô meu camisa 10, meu estômago tá mais vazio que sala de troféus de rival! Bora forrar?',
+      'Saco vazio não para em pé nem ganha dividida no Allianz! Lança um café ou refeição aí!',
+      'Tô só no aquecimento olhando pro campo... manda comida pra dentro que hoje tem jogo!',
+    ],
+    pokeQuotes: [
+      'Roncooo! 🐷 Faz cócega não que a barriga tá apitando impedimento de fome!',
+      'Passa a bola (ou um pãozinho na chapa) pro pai!',
+      'Bora registrar a primeira refeição pra abrir 1x0 no placar!',
+    ],
+  },
+  aquecendo: {
+    badge: 'Bola Rolando • No Ritmo',
+    badgeColor: '#008548',
+    bgGradient: 'linear-gradient(180deg, #DCFCE7 0%, #F0FDF4 100%)',
+    quotes: [
+      'Bola no chão e jogo controlado! Estamos construindo o placar direitinho hoje!',
+      'Cabeça fria e garfo consciente! Continua nesse passe de primeira, Palestrino!',
+      'Primeiro tempo redondinho! Energia boa sem forçar cartão amarelo!',
+    ],
+    pokeQuotes: [
+      'Avanti Palestra! 🐷💚 Toca aqui que hoje o time tá leve!',
+      'Oin-oin! Piscadinha da vitória garantida!',
+      'Segue firme que o troféu da meta diária já tá brilhando ali na frente!',
+    ],
+  },
+  craque: {
+    badge: 'Craque da Partida • Quase Lá!',
+    badgeColor: '#006437',
+    bgGradient: 'linear-gradient(180deg, #BBF7D0 0%, #ECFDF5 100%)',
+    quotes: [
+      'Que partidaça você tá fazendo hoje! Falta só um golzinho pra cravar a meta perfeita!',
+      'Ritmo de campeão da América! Olha essa distribuição de energia, coisa linda!',
+      'Torcida já tá cantando "Olé" na arquibancada! Fecha o dia com chave de ouro!',
+    ],
+    pokeQuotes: [
+      'Dá-lhe Porcooo! 🐷🔥 Você tá voando igual Rony tentando bicicleta!',
+      'Energia lá no teto! Ninguém segura esse Palestrino focado!',
+      'Hidrata mais um copinho de água pra fechar os 90 minutos voando!',
+    ],
+  },
+  campeao: {
+    badge: '🏆 META BATIDA! CAMPEÃO DO DIA!',
+    badgeColor: '#B45309',
+    bgGradient: 'linear-gradient(180deg, #CCFBF1 0%, #FEF3C7 100%)',
+    quotes: [
+      'APITA O ÁRBITRO! FIM DE PAPO! Meta cravada na gaveta! Mais uma taça pra nossa galeria! 🏆🐷',
+      'Atuação nota 10! Nem precisou de acréscimos, você dominou a meta do início ao fim!',
+      'Dormindo líder isolado! Disciplina tática nível multicampeão alviverde!',
+    ],
+    pokeQuotes: [
+      'É CAMPEÃOOO! 🏆💚 levanta a taça comigo, meu artilheiro!',
+      'Todos de pé! Mais um título diário pra conta do Verdão!',
+      'Olhos brilhando de orgulho dessa campanha impecável!',
+    ],
+  },
+  prorrogacao: {
+    badge: '⚠️ Prorrogação • Passou um Pouquinho',
+    badgeColor: '#EA580C',
+    bgGradient: 'linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 100%)',
+    quotes: [
+      'Eita, o juiz deu 15 de acréscimo e passamos um tiquinho da linha! Nada de pânico, segue o campeonato!',
+      'Chamaram o VAR na última garfada! Passou de leve da meta, mas amanhã a zaga recupera tranquilo!',
+      'Prorrogação suada! Toma uma água gelada que o saldo de gols da semana continua positivo!',
+    ],
+    pokeQuotes: [
+      'Ufa! A camisa 10 ficou levemente justinha na barriga hoje! 😅🐷',
+      'Relaxa, craque! Campeonato longo permite um empate fora de casa!',
+      'Não chuta o balde não, segura esse placar que tá super administrável!',
+    ],
+  },
+  estufado: {
+    badge: '🚨 Churrasco do Título! Barriga Cheia!',
+    badgeColor: '#DC2626',
+    bgGradient: 'linear-gradient(180deg, #FEE2E2 0%, #FFF5F5 100%)',
+    quotes: [
+      'NOSSA SENHORA! Comeu igual elenco inteiro no churrasco pós-título da Libertadores! 😂🐷',
+      'O botão da camisa alviverde pediu substituição! Respira fundo, bebe água e amanhã é treino regenerativo!',
+      'Goleada histórica nas calorias hoje! Pelo menos tava gostoso, né? Amanhã a gente volta pro plano tático!',
+    ],
+    pokeQuotes: [
+      'Ai minha barriguinha rosada! Não me cutuca senão eu rolo igual bola no gramado! 🤣🐷',
+      'Chama a maca do departamento médico que o Porquito capotou de buchinho cheio!',
+      'Sem culpa, Palestrino! Até time campeão tem dia de festa — amanhã tem treino novo!',
+    ],
+  },
+};

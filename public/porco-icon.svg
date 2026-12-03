@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="60" fill="#006437"/>
+  <circle cx="128" cy="128" r="102" fill="#008548"/>
+  <!-- Orelhas -->
+  <path d="M52 88 C36 42, 78 36, 94 68 Z" fill="#FFB3C6" stroke="#182B20" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M204 88 C220 42, 178 36, 162 68 Z" fill="#FFB3C6" stroke="#182B20" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Boné/Faixa Alviverde -->
+  <ellipse cx="128" cy="136" rx="78" ry="70" fill="#FFC4D4" stroke="#182B20" stroke-width="8"/>
+  <!-- Faixa de Campeão na testa -->
+  <path d="M56 104 Q128 84 200 104 L196 120 Q128 102 60 120 Z" fill="#FFFFFF" stroke="#182B20" stroke-width="6"/>
+  <circle cx="128" cy="103" r="11" fill="#006437" stroke="#182B20" stroke-width="4"/>
+  <text x="128" y="108" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="13">P</text>
+  <!-- Olho esquerdo aberto estilo BitePal -->
+  <circle cx="94" cy="134" r="16" fill="#FFFFFF" stroke="#182B20" stroke-width="6"/>
+  <circle cx="97" cy="133" r="8" fill="#182B20"/>
+  <circle cx="100" cy="130" r="3" fill="#FFFFFF"/>
+  <!-- Olho direito piscando estilo BitePal -->
+  <path d="M146 134 Q162 120 176 134" fill="none" stroke="#182B20" stroke-width="8" stroke-linecap="round"/>
+  <!-- Focinho de porquinho -->
+  <ellipse cx="128" cy="154" rx="26" ry="18" fill="#FF8FAB" stroke="#182B20" stroke-width="6"/>
+  <ellipse cx="119" cy="154" rx="5" ry="8" fill="#182B20"/>
+  <ellipse cx="137" cy="154" rx="5" ry="8" fill="#182B20"/>
+  <!-- Boca rindo estilo BitePal -->
+  <path d="M98 176 Q128 206 158 176 Z" fill="#182B20" stroke="#182B20" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M112 190 Q128 182 144 190 Q128 200 112 190 Z" fill="#FF6B8B"/>
+</svg>
